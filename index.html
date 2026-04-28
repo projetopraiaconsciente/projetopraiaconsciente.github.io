@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Permite carregar tiles do OpenStreetMap e assets do cdnjs -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.tile.openstreetmap.org https://*.openstreetmap.org; connect-src 'self' https://*.tile.openstreetmap.org; frame-src 'none';" />
+  <meta name="description" content="Guia digital educativo para preservação da Praia de Casa Caiada, Olinda-PE. Aprenda sobre lixo marinho, descarte correto e como proteger nossa praia." />
+  <meta name="theme-color" content="#0a7c8c" />
+  <title>Praia Consciente – Casa Caiada, Olinda-PE</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Leaflet CSS (cdnjs – mais estável) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="" />
+  <!-- Google Fonts: Fraunces (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ====== SKIP LINK ACESSIBILIDADE ====== -->
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- ====== CABEÇALHO / NAV ====== -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#hero" class="logo" aria-label="Praia Consciente – início">
+        <span class="logo-icon" aria-hidden="true">🌊</span>
+        <span>Praia Consciente</span>
+      </a>
+      <nav aria-label="Navegação principal">
+        <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Abrir menu">
+          <span class="burger-line" aria-hidden="true"></span>
+          <span class="burger-line" aria-hidden="true"></span>
+          <span class="burger-line" aria-hidden="true"></span>
+        </button>
+        <ul class="nav-menu" id="navMenu" role="list">
+          <li><a href="#impactos">Impactos</a></li>
+          <li><a href="#dicas">Dicas</a></li>
+          <li><a href="#mapa">Mapa</a></li>
+          <li><a href="#quiz">Quiz</a></li>
+          <li><a href="#participe" class="nav-cta nav-cta-desktop">Participe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ====== HERO ====== -->
+  <main id="conteudo-principal">
+    <section id="hero" class="hero" aria-label="Seção inicial">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="wave wave1"></div>
+        <div class="wave wave2"></div>
+        <div class="wave wave3"></div>
+        <div class="bubbles" aria-hidden="true">
+          <span class="bubble"></span><span class="bubble"></span>
+          <span class="bubble"></span><span class="bubble"></span>
+          <span class="bubble"></span>
+        </div>
+      </div>
+      <div class="container hero-content">
+        <div class="hero-badge">📍 Olinda – PE</div>
+        <h1 class="hero-title">
+          Nossa praia<br />
+          <em>merece cuidado.</em>
+        </h1>
+        <p class="hero-subtitle">
+          A Praia de Casa Caiada é um tesouro de Olinda. 
+          Juntos podemos mantê-la limpa, bonita e viva para todos.
+        </p>
+        <div class="hero-actions">
+          <a href="#impactos" class="btn btn-primary">Saiba mais</a>
+          <a href="#quiz" class="btn btn-ghost">Teste seu conhecimento</a>
+        </div>
+        <div class="hero-stats" role="list" aria-label="Dados sobre resíduos na praia">
+          <div class="stat" role="listitem">
+            <strong>+40%</strong>
+            <span>mais resíduos no verão</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat" role="listitem">
+            <strong>450 anos</strong>
+            <span>para degradar uma garrafa PET</span>
+          </div>
+          <div class="stat-divider" aria-hidden="true"></div>
+          <div class="stat" role="listitem">
+            <strong>9 km</strong>
+            <span>de orla a proteger em Olinda</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== IMPACTOS ====== -->
+    <section id="impactos" class="section section-light" aria-labelledby="impactos-titulo">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Por que isso importa?</span>
+          <h2 id="impactos-titulo">O lixo que jogamos na praia<br />nunca realmente vai embora</h2>
+          <p class="section-desc">
+            Cada bituca de cigarro, embalagem ou canudo descartado na areia pode acabar no mar — 
+            e suas consequências duram décadas. Entenda o que está em jogo.
+          </p>
+        </div>
+
+        <div class="cards-grid" role="list">
+
+          <article class="card card-ocean" role="listitem">
+            <div class="card-icon" aria-hidden="true">🐢</div>
+            <h3>Fauna marinha</h3>
+            <p>
+              Tartarugas, peixes e aves marinhas confundem plástico com alimento. 
+              Mais de <strong>1 milhão de aves</strong> e <strong>100 mil mamíferos marinhos</strong> 
+              morrem por ingestão ou enroscamento em lixo todo ano no mundo.
+            </p>
+          </article>
+
+          <article class="card card-water" role="listitem">
+            <div class="card-icon" aria-hidden="true">💧</div>
+            <h3>Qualidade da água</h3>
+            <p>
+              Produtos químicos de embalagens, tintas e cigarros dissolvem na água do mar, 
+              contaminando o ambiente e afetando a balneabilidade — a segurança para a gente nadar.
+            </p>
+          </article>
+
+          <article class="card card-micro" role="listitem">
+            <div class="card-icon" aria-hidden="true">🔬</div>
+            <h3>Microplásticos invisíveis</h3>
+            <p>
+              Plásticos maiores se fragmentam em partículas minúsculas, os <strong>microplásticos</strong>, 
+              que entram na cadeia alimentar — inclusive nos peixes e frutos do mar que consumimos.
+            </p>
+          </article>
+
+          <article class="card card-tourism" role="listitem">
+            <div class="card-icon" aria-hidden="true">🌴</div>
+            <h3>Turismo e economia local</h3>
+            <p>
+              Praias sujas afastam turistas e prejudicam feirantes, barraqueiros e comerciantes 
+              que dependem do movimento na orla. Praia limpa é emprego e renda para a comunidade.
+            </p>
+          </article>
+
+          <article class="card card-health" role="listitem">
+            <div class="card-icon" aria-hidden="true">🩺</div>
+            <h3>Saúde das pessoas</h3>
+            <p>
+              Lixo acumulado atrai vetores de doenças como mosquitos e ratos. 
+              Bitucas de cigarro liberam metais pesados que contaminam a areia onde crianças brincam.
+            </p>
+          </article>
+
+          <article class="card card-heritage" role="listitem">
+            <div class="card-icon" aria-hidden="true">🏛️</div>
+            <h3>Patrimônio cultural</h3>
+            <p>
+              Olinda é Patrimônio Mundial da UNESCO. Nossa orla faz parte dessa identidade. 
+              Cuidar da praia é também preservar a história e a cultura que nos orgulham.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== DICAS ====== -->
+    <section id="dicas" class="section section-sand" aria-labelledby="dicas-titulo">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Ações simples, grande impacto</span>
+          <h2 id="dicas-titulo">O que você pode fazer<br />agora mesmo</h2>
+          <p class="section-desc">
+            Não precisa de superpoderes. Pequenas atitudes na praia 
+            fazem uma diferença enorme para o nosso ecossistema.
+          </p>
+        </div>
+
+        <div class="tips-list" role="list" aria-label="Dicas de boas práticas na praia">
+
+          <div class="tip" role="listitem">
+            <div class="tip-number" aria-hidden="true">01</div>
+            <div class="tip-body">
+              <h3>Leve um saquinho para o lixo</h3>
+              <p>
+                Antes de ir à praia, guarde um saquinho plástico reutilizável na bolsa. 
+                Use para recolher tudo que você e sua família consumirem — e deposite na lixeira mais próxima ao sair.
+              </p>
+              <span class="tip-tag">♻️ Reutilizável</span>
+            </div>
+          </div>
+
+          <div class="tip" role="listitem">
+            <div class="tip-number" aria-hidden="true">02</div>
+            <div class="tip-body">
+              <h3>Nunca enterre lixo na areia</h3>
+              <p>
+                Parece "fora da vista, fora da mente", mas o lixo enterrado migra com as marés 
+                e acaba no mar. A areia não é lixeira — a praia inteira é nosso lar.
+              </p>
+              <span class="tip-tag">🚫 Evite</span>
+            </div>
+          </div>
+
+          <div class="tip" role="listitem">
+            <div class="tip-number" aria-hidden="true">03</div>
+            <div class="tip-body">
+              <h3>Bituca de cigarro tem descarte específico</h3>
+              <p>
+                Bitucas são um dos itens mais encontrados em praias do Brasil. 
+                Elas contêm mais de <strong>4.000 substâncias tóxicas</strong>. 
+                Use porta-bitucas de bolso ou os coletores disponíveis na orla.
+              </p>
+              <span class="tip-tag">🚬 Atenção especial</span>
+            </div>
+          </div>
+
+          <div class="tip" role="listitem">
+            <div class="tip-number" aria-hidden="true">04</div>
+            <div class="tip-body">
+              <h3>Prefira embalagens retornáveis</h3>
+              <p>
+                Ao comprar na barraca ou quiosque, priorize copos e vasilhames que possam ser 
+                devolvidos ou reutilizados. Carregue sua garrafinha de água — economiza plástico e dinheiro.
+              </p>
+              <span class="tip-tag">💚 Sustentável</span>
+            </div>
+          </div>
+
+          <div class="tip" role="listitem">
+            <div class="tip-number" aria-hidden="true">05</div>
+            <div class="tip-body">
+              <h3>Participe de mutirões de limpeza</h3>
+              <p>
+                Fique atento às ações de limpeza da praia organizadas pela comunidade e prefeitura. 
+                Participar é um gesto poderoso — e uma ótima forma de se conectar com quem ama Casa Caiada tanto quanto você.
+              </p>
+              <span class="tip-tag">🤝 Coletivo</span>
+            </div>
+          </div>
+
+          <div class="tip" role="listitem">
+            <div class="tip-number" aria-hidden="true">06</div>
+            <div class="tip-body">
+              <h3>Dê o exemplo e inspire outros</h3>
+              <p>
+                Se você vir lixo próximo, recolha. Compartilhe este guia com amigos e família. 
+                Educar as pessoas ao redor é multiplicar o impacto positivo — sem custo nenhum.
+              </p>
+              <span class="tip-tag">✨ Inspire</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== MAPA ====== -->
+    <section id="mapa" class="section section-light" aria-labelledby="mapa-titulo">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Onde jogar o lixo?</span>
+          <h2 id="mapa-titulo">Pontos de coleta em Casa Caiada</h2>
+          <p class="section-desc">
+            Identificamos os principais pontos de lixeiras e coleta seletiva na orla. 
+            Use este mapa para saber onde descartar corretamente.
+          </p>
+        </div>
+
+        <div class="map-wrapper">
+          <figure class="map-figure">
+            <!-- Mapa interativo Leaflet + OpenStreetMap -->
+            <div id="leaflet-map" role="application" aria-label="Mapa interativo da Praia de Casa Caiada com pontos de coleta de lixo"></div>
+            <figcaption class="map-caption">
+              Mapa interativo da Praia de Casa Caiada. Clique nos marcadores para ver detalhes de cada ponto de coleta.
+              Dados cartográficos: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors.
+            </figcaption>
+          </figure>
+
+          <div class="map-legend" aria-label="Legenda do mapa">
+            <h3 class="legend-title">Legenda</h3>
+            <ul class="legend-list" role="list">
+              <li class="legend-item">
+                <span class="legend-dot dot-red" aria-hidden="true"></span>
+                <div>
+                  <strong>Ponto principal da ação</strong>
+                  <span>Posto dos Bombeiros – referência do projeto</span>
+                </div>
+              </li>
+              <li class="legend-item">
+                <span class="legend-dot dot-green" aria-hidden="true"></span>
+                <div>
+                  <strong>Coleta seletiva</strong>
+                  <span>Lixeiras separadas por tipo de resíduo</span>
+                </div>
+              </li>
+              <li class="legend-item">
+                <span class="legend-dot dot-yellow" aria-hidden="true"></span>
+                <div>
+                  <strong>Pontos de apoio</strong>
+                  <span>Porta-bitucas e lixeiras gerais</span>
+                </div>
+              </li>
+            </ul>
+            <p class="map-note">
+              📌 <strong>Dica:</strong> Se não encontrar uma lixeira próxima, guarde o lixo na bolsa 
+              e descarte ao sair da praia. Nunca deixe na areia ou na água.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== QUIZ ====== -->
+    <section id="quiz" class="section section-dark" aria-labelledby="quiz-titulo">
+      <div class="container">
+        <div class="section-header section-header-light">
+          <span class="section-tag tag-light">Teste seus conhecimentos</span>
+          <h2 id="quiz-titulo">Você sabe cuidar da praia?</h2>
+          <p class="section-desc light">
+            Responda as perguntas abaixo e descubra o quanto você já sabe sobre preservação ambiental!
+          </p>
+        </div>
+
+        <div class="quiz-container" id="quizContainer" role="main" aria-live="polite" aria-label="Quiz interativo sobre preservação da praia">
+
+          <!-- Tela de início do quiz -->
+          <div class="quiz-screen" id="quizStart">
+            <div class="quiz-start-content">
+              <div class="quiz-emoji" aria-hidden="true">🌊</div>
+              <h3>5 perguntas sobre a Praia de Casa Caiada</h3>
+              <p>Leva menos de 2 minutos. Ao final você recebe seu resultado e pode compartilhar!</p>
+              <button class="btn btn-primary btn-large" id="startQuizBtn">Iniciar o Quiz</button>
+            </div>
+          </div>
+
+          <!-- Perguntas do quiz (ocultas inicialmente) -->
+          <div class="quiz-screen quiz-hidden" id="quizGame" aria-label="Pergunta do quiz">
+            <div class="quiz-progress-bar" aria-hidden="true">
+              <div class="quiz-progress-fill" id="quizProgressFill"></div>
+            </div>
+            <div class="quiz-progress-text" id="quizProgressText" aria-live="polite"></div>
+            <div class="quiz-question-wrap">
+              <p class="quiz-question" id="quizQuestion"></p>
+              <div class="quiz-options" id="quizOptions" role="group" aria-labelledby="quizQuestion"></div>
+              <div class="quiz-feedback" id="quizFeedback" aria-live="assertive" role="alert"></div>
+              <button class="btn btn-primary" id="nextQuizBtn" style="display:none;">Próxima →</button>
+            </div>
+          </div>
+
+          <!-- Resultado final -->
+          <div class="quiz-screen quiz-hidden" id="quizResult" aria-label="Resultado do quiz">
+            <div class="quiz-result-content">
+              <div class="result-emoji" id="resultEmoji" aria-hidden="true"></div>
+              <h3 id="resultTitle"></h3>
+              <p class="result-score" id="resultScore" aria-live="polite"></p>
+              <p id="resultMsg"></p>
+              <div class="result-actions">
+                <button class="btn btn-primary" id="restartQuizBtn">Tentar novamente 🔄</button>
+                <a href="#participe" class="btn btn-ghost-dark">Deixar feedback</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== ENGAJAMENTO / PARTICIPE ====== -->
+    <section id="participe" class="section section-green" aria-labelledby="participe-titulo">
+      <div class="container">
+        <div class="engage-grid">
+          <div class="engage-text">
+            <span class="section-tag tag-white">Faça parte</span>
+            <h2 id="participe-titulo">Sua voz faz diferença</h2>
+            <p>
+              Este projeto é acadêmico e depende da sua participação para crescer. 
+              Ao deixar seu feedback, você contribui diretamente para melhorar o guia 
+              e ampliar o impacto da ação na nossa comunidade.
+            </p>
+            <p>
+              São apenas <strong>3 minutinhos</strong>. Prometo que vale a pena. 💚
+            </p>
+            <a 
+              href="https://forms.google.com" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="btn btn-white"
+              aria-label="Abrir formulário de feedback (abre em nova aba)"
+            >
+              Responder o formulário ↗
+            </a>
+            <p class="form-note">
+              * O link acima levará ao Google Forms. Suas respostas são anônimas e usadas apenas para fins acadêmicos.
+            </p>
+          </div>
+          <div class="engage-qr">
+            <div class="qr-card" aria-label="QR Code para acesso ao site">
+              <div class="qr-placeholder" id="qrPlaceholder">
+                <svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <!-- QR Code visual simulado -->
+                  <rect width="160" height="160" fill="white" rx="8"/>
+                  <rect x="10" y="10" width="50" height="50" rx="4" fill="#1a3a2a"/>
+                  <rect x="16" y="16" width="38" height="38" rx="2" fill="white"/>
+                  <rect x="22" y="22" width="26" height="26" rx="1" fill="#1a3a2a"/>
+                  <rect x="100" y="10" width="50" height="50" rx="4" fill="#1a3a2a"/>
+                  <rect x="106" y="16" width="38" height="38" rx="2" fill="white"/>
+                  <rect x="112" y="22" width="26" height="26" rx="1" fill="#1a3a2a"/>
+                  <rect x="10" y="100" width="50" height="50" rx="4" fill="#1a3a2a"/>
+                  <rect x="16" y="106" width="38" height="38" rx="2" fill="white"/>
+                  <rect x="22" y="112" width="26" height="26" rx="1" fill="#1a3a2a"/>
+                  <rect x="70" y="10" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="82" y="10" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="70" y="22" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="82" y="34" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="70" y="46" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="82" y="58" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="70" y="70" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="82" y="70" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="94" y="70" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="106" y="70" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="118" y="70" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="130" y="70" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="142" y="70" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="10" y="70" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="22" y="70" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="34" y="70" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="46" y="70" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="58" y="70" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="10" y="82" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="34" y="82" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="58" y="82" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="70" y="82" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="94" y="82" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="118" y="82" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="130" y="82" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="10" y="94" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="22" y="94" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="46" y="94" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="70" y="94" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="82" y="94" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="106" y="94" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="142" y="94" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="10" y="58" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="22" y="58" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="46" y="58" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="58" y="58" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="70" y="58" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="82" y="46" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="10" y="46" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="46" y="46" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="58" y="46" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="10" y="34" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="46" y="34" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="58" y="34" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="70" y="34" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="82" y="22" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="94" y="94" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="118" y="106" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="130" y="118" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="106" y="130" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="142" y="130" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="70" y="118" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="82" y="106" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="94" y="118" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="106" y="106" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="70" y="130" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="82" y="142" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="94" y="130" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="94" y="142" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="118" y="130" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="130" y="106" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="142" y="106" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="142" y="118" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="130" y="142" width="8" height="8" fill="#1a3a2a"/>
+                  <rect x="142" y="142" width="8" height="8" fill="#1a3a2a"/>
+                  <!-- Centro do QR com ícone -->
+                  <rect x="66" y="66" width="28" height="28" rx="4" fill="white"/>
+                  <text x="80" y="85" text-anchor="middle" font-size="18">🌊</text>
+                </svg>
+              </div>
+              <p class="qr-label">Escaneie para acessar o site</p>
+              <p class="qr-note">
+                <em>Gere o QR Code real em <a href="https://qr.io" target="_blank" rel="noopener noreferrer">qr.io</a> com a URL do GitHub Pages</em>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====== RODAPÉ ====== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-icon" aria-hidden="true">🌊</span>
+        <strong>Praia Consciente</strong>
+        <span>Casa Caiada – Olinda, PE</span>
+      </div>
+      <div class="footer-info">
+        <p>
+          Projeto de Extensão Acadêmica – UNINASSAU Olinda<br />
+          Curso de Análise e Desenvolvimento de Sistemas<br />
+          Discente: <strong>Vitor Beltrão de Castro Matias</strong> – Matrícula: 01028084
+        </p>
+        <p class="footer-small">
+          Orientadora: Tereza Carla Souza Pereira · Versão 1.0 · Abril 2026
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="footer-link" aria-label="Repositório no GitHub (abre em nova aba)">
+          ⌨️ Código no GitHub
+        </a>
+        <a href="#participe" class="footer-link">📝 Deixar Feedback</a>
+        <a href="#hero" class="footer-link footer-top" aria-label="Voltar ao topo da página">↑ Topo</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Código aberto sob licença MIT · Feito com 💚 para a comunidade de Casa Caiada</p>
+    </div>
+  </footer>
+
+  <!-- Leaflet JS (cdnjs – mais estável) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin=""></script>
+  <script src="script.js"></script>
+</body>
+</html>
